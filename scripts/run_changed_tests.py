@@ -12,6 +12,7 @@ def get_repo_root() -> Path:
         ["git", "rev-parse", "--show-toplevel"],
         capture_output=True,
         text=True,
+        encoding="utf-8",
         check=True,
     )
     return Path(result.stdout.strip())
@@ -31,6 +32,7 @@ def get_changed_files(repo_root: Path) -> set[Path]:
             cmd,
             capture_output=True,
             text=True,
+            encoding="utf-8",
             cwd=repo_root,
         )
         for line in result.stdout.strip().splitlines():
@@ -97,6 +99,7 @@ def run_test(test_file: Path, repo_root: Path) -> bool:
 
     result = subprocess.run(
         ["uv", "run", "pytest", str(test_file), "-q"],
+        encoding="utf-8",
         cwd=repo_root,
     )
     return result.returncode == 0
